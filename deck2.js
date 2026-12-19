@@ -11,7 +11,8 @@ function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1080); stag
 addEventListener('resize', fit); fit();
 
 /* ---------- 조각 ---------- */
-const im = (n, pos, snd) => `<div class="im" data-n="${n}"${pos ? ` data-pos="${pos}"` : ''}${snd ? ' data-sound="1"' : ''}></div>`;
+const im = (n, pos, snd, st) => `<div class="im" data-n="${n}"${pos ? ` data-pos="${pos}"` : ''}${snd ? ' data-sound="1"' : ''}${st ? ` style="${st}"` : ''}></div>`;
+const zst = z => { if (!z) return ''; const [x, y, k] = z.split(' '); return `transform:scale(${k});transform-origin:${x} ${y}`; };
 const xim = src => `<div class="im"><img src="${src}" alt="" decoding="async"></div>`;   // 사진 번호 없는 그림(짤·QR)
 const rv = (html, d = .3, cls = '', at) => `<div class="rv ${cls}" style="--d:${d}s"${at != null ? ` data-at="${at}"` : ''}><span>${html}</span></div>`;
 const fd = (html, d = .35, cls = '', at, style = '') => `<div class="fd ${cls}" style="--d:${d}s;${style}"${at != null ? ` data-at="${at}"` : ''}>${html}</div>`;
@@ -106,7 +107,7 @@ const B = {
       x += w + g; return c;
     }).join('');
     return { steps: s.dday ? 2 : 1, tr: 'f', html: `<div class="chap">${cards}</div>${s.dday ? `<div class="scrim dd-s" data-at="2"></div><div class="dday" data-at="2">${rv(`<span class="kr">${s.dday}</span>`, .15)}</div>` : ''}
-      <div class="ctitle">${s.sub ? rv(`<div class="sm num" style="margin-bottom:26px">${s.sub}</div>`, .5) : ''}${rv(`<div class="kr" style="font-size:${s.t.length > 2 ? 230 : 290}px">${s.t}</div>`, .6)}${ws(s.sc, s.sc.length > 8 ? 170 : 230, 1.1, '', 'csc')}</div>` };
+      <div class="ctitle">${s.sub ? rv(`<div class="sm num" style="margin-bottom:26px">${s.sub}</div>`, .5) : ''}${rv(`<div class="kr" style="font-size:${s.t.length > 4 ? 190 : s.t.length > 2 ? 230 : 290}px">${s.t}</div>`, .6)}${ws(s.sc, s.sc.length > 8 ? 170 : 230, 1.1, '', 'csc')}</div>` };
   },
 
   acc: s => ({ steps: s.items.length, html: `
@@ -115,7 +116,7 @@ const B = {
     <div class="mid acc-t">${rv(`<div class="num" style="font-size:28px;color:rgba(255,255,255,.75);margin-bottom:40px">${s.sub}</div>`, .4)}${rv(`<div class="kr" style="font-size:300px">${s.t}</div>`, .5)}</div>` }),
 
   hero: s => ({ html: `${im(s.n, s.pos)}<div class="scrim"></div>
-    <div class="hero-t">${rv(`<div class="sm">${s.sub}</div>`, .45)}${rv(`<div class="en fitw" style="font-size:300px">${s.t}</div>`, .55)}</div>` }),
+    <div class="hero-t">${rv(`<div class="sm">${s.sub}</div>`, .45)}<div class="hero-row">${rv(`<div class="en fitw" style="font-size:300px">${s.t}</div>`, .55)}${s.script ? `<div class="ws script" style="--d:1.1s">${s.script}</div>` : ''}</div></div>` }),
 
   full: s => ({ html: im(s.n, s.pos, s.sound) + cap(s) }),
 
@@ -130,13 +131,13 @@ const B = {
   },
 
   center: s => { const m = M(ID(s.n)); const w = Math.round(1080 * m.w / m.h);
-    return { html: `<div class="box" style="left:${(1920 - w) / 2}px;top:0;width:${w}px;height:1080px">${im(s.n)}</div>` + cap(s) }; },
+    return { html: `<div class="box" style="left:${(1920 - w) / 2}px;top:0;width:${w}px;height:1080px">${im(s.n, null, s.sound)}</div>` + cap(s) }; },
 
   /* 같은 날 여러 장: 가운데 더미에서 펼쳐짐 */
   collage: s => {
     const bs = rows(s.ns.map(AR), 1760, 920, 16);
     return { steps: s.seq ? s.ns.length - 1 : 0, tr: 'f', html: `<div class="cl${s.seq ? ' seq' : ''}">${s.ns.map((n, i) => { const b = bs[i];
-      return `<div class="cl-b" data-at="${s.seq ? i : 0}" style="left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;${pile(b, i)};z-index:${i + 1}">${im(n)}</div>`; }).join('')}</div>` + cap(s) };
+      return `<div class="cl-b" data-at="${s.seq ? i : 0}" style="left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;${pile(b, i)};z-index:${i + 1}">${im(n, null, false, zst(s.z && s.z[n]))}</div>`; }).join('')}</div>` + cap(s) };
   },
 
   /* 과정: 클릭마다 한 장씩 */
@@ -145,7 +146,7 @@ const B = {
     const h = Math.min(700, (W - g * (ars.length - 1)) / ars.reduce((a, b) => a + b, 0));
     const rw = ars.reduce((a, b) => a + b * h, 0) + g * (ars.length - 1);
     let x = (1920 - rw) / 2; const y = 300 + (700 - h) / 2;
-    const cards = s.ns.map((n, i) => { const w = ars[i] * h; const c = `<div class="st-b" data-at="${i}" style="left:${Math.round(x)}px;top:${Math.round(y)}px;width:${Math.round(w)}px;height:${Math.round(h)}px"><div class="st-n num">0${i + 1}</div>${im(n)}</div>`; x += w + g; return c; }).join('');
+    const cards = s.ns.map((n, i) => { const w = ars[i] * h; const c = `<div class="st-b" data-at="${i}" style="left:${Math.round(x)}px;top:${Math.round(y)}px;width:${Math.round(w)}px;height:${Math.round(h)}px">${im(n)}</div>`; x += w + g; return c; }).join('');
     return { steps: s.ns.length - 1, tr: 'u', html: `${ws(s.sc, 150, .45, 'position:absolute;left:84px;top:70px')}${cards}` };
   },
 
@@ -215,11 +216,44 @@ const B = {
     const body = P.map(p => `<p>${p.map(sn => { k++; return sn.map(l => `<span class="sn" data-at="${k}">${l}</span>`).join(''); }).join('')}</p>`).join('');
     const hearts = Array.from({ length: 46 }, (_, i) => { const a = (i * 137.5) % 360 * Math.PI / 180, r = 380 + (i * 53) % 520;
       return `<i style="--x0:${1180 + (i * 29) % 160}px;--y0:${860 + (i * 17) % 60}px;--tx:${Math.round(Math.cos(a) * r)}px;--ty:${Math.round(Math.sin(a) * r * .8 - 260)}px;--rt:${(i * 47) % 70 - 35}deg;--s:${34 + (i * 23) % 50}px;--dl:${(i % 12) * .035}s;--du:${2.2 + (i % 5) * .25}s">🩷</i>`; }).join('');
-    return { steps: k, tr: 'f', html: `<div class="lw-ph">${im(s.n)}</div>
+    return { steps: k, tr: 'f', html: `<div class="lw-ph" style="height:${Math.round(Math.min(720, 540 / AR(s.n)))}px">${im(s.n)}</div>
       <div class="lw-h">${rv('<div class="kr">To. 311에게</div>', .6)}</div>
       <div class="lw">${body}<span class="from" data-at="${k}">From. 혜윤</span></div>
       <div class="hearts" data-at="${k}">${hearts}</div>` };
   },
+
+  /* 여행 경로(실제 좌표, 등장방형) */
+  route: () => {
+    const T = 230, P = { seoul: [1804.5, 312.7], hanoi: [1534.1, 524.4], zrh: [288.5, 187.3], mla: [364.9, 334.1], jtr: [504.7, 327.8] };
+    const q = k => [P[k][0], P[k][1] + T];
+    const legs = [['seoul', 'hanoi', 1], ['seoul', 'zrh', 2], ['zrh', 'mla', 3], ['mla', 'zrh', 4], ['zrh', 'jtr', 4]];
+    const line = ([a, b, at]) => { const [x1, y1] = q(a), [x2, y2] = q(b); const L = Math.hypot(x2 - x1, y2 - y1).toFixed(0);
+      return `<line class="rt-l" data-at="${at}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke-dasharray:${L};stroke-dashoffset:${L}"/>`; };
+    const dot = k => { const [x, y] = q(k); return `<circle cx="${x}" cy="${y}" r="7"/>`; };
+    const lab = (k, at, t, d, dx, dy, al = 'left') => { const [x, y] = q(k); return `<div class="rt-t" data-at="${at}" style="left:${x + dx}px;top:${y + dy}px;text-align:${al}${al === 'right' ? ';transform:translateX(-100%)' : ''}"><div class="en">${t}</div><div class="num">${d}</div></div>`; };
+    return { steps: 4, tr: 'f', html: `<img class="rt-map" src="media/x/map_route.svg" alt="" style="top:${T}px">
+      <svg class="rt-svg" viewBox="0 0 1920 1080">${legs.map(line).join('')}${['seoul', 'hanoi', 'zrh', 'mla', 'jtr'].map(dot).join('')}</svg>
+      <div class="sw sw-top" style="top:64px"><div class="swl">${rv('Summer', .3)}${rv('(2026)', .4)}</div></div>
+      ${lab('seoul', 0, 'Seoul', '', 0, 24, 'right')}
+      ${lab('hanoi', 1, 'Vietnam', '07. 02 — 07. 08', 0, 28, 'right')}
+      ${lab('zrh', 2, 'Switzerland', '07. 09 — 09. 03', -10, -118)}
+      ${lab('mla', 3, 'Malta', '08. 07 — 08. 11', -20, 34)}
+      ${lab('jtr', 4, 'Greece', '08. 26 — 08. 31', 40, 26)}` };
+  },
+
+  /* 한 문장만 */
+  say: s => ({ tr: 'f', html: `<div class="say">${rv(s.t, .4)}</div>` }),
+
+  /* 받은 사진 한 장(번호 없는 것) */
+  pic: s => { const h = Math.min(1080 - 200, Math.round(1440 * s.h / s.w)), w = Math.round(h * s.w / s.h);
+    return { tr: 'z', html: `<div class="box" style="left:${(1920 - w) / 2}px;top:${(1080 - h) / 2}px;width:${w}px;height:${h}px">${xim(s.src)}</div>` }; },
+
+  /* 몰타는 어디? */
+  where: () => ({ steps: 1, tr: 'f', html: `<div class="wh"><img class="wh-map" src="media/x/map_med.svg" alt="">
+      <div class="wh-l" style="left:868px;top:331px">Italy</div><div class="wh-l" style="left:1252px;top:456px">Greece</div><div class="wh-l" style="left:700px;top:700px">Tunisia</div><div class="wh-l" style="left:1043px;top:873px">Libya</div>
+      <div class="wh-dot" style="left:939.5px;top:606px"></div></div>
+      <div class="wh-t" data-at="1"><div class="en" style="font-size:150px">Malta</div><div class="num" style="font-size:26px;margin-top:22px">35.9°N &nbsp;14.5°E</div></div>
+      <div class="sw sw-top" style="top:64px"><div class="swl">${rv('Where is', .3)}${rv('Malta?', .4)}</div></div>` }),
 
   q: s => {
     const h = head(s.no, s.t, 120);
@@ -358,6 +392,7 @@ function apply(slide, st) {
   }
   if (t === 'goals') { slide.classList.toggle('mem', live && st >= 5); }
   if (t === 'man') { slide.classList.toggle('flash', live && st >= 5); }
+  if (t === 'where') { $('.wh', slide).classList.toggle('zm', live && st >= 1); }
   if (t === 'letter') { $$('.lw .sn', slide).forEach(e => e.classList.toggle('now', live && +e.dataset.at === st)); }
   if (t === 'cover') flicker(live && st >= 1);
   $$('video', slide).forEach(v => { if (live && vis(v, slide, st)) { const p = v.play(); if (p) p.catch(() => { if (!v.muted) { v.muted = true; v.play().catch(() => {}); } }); } else v.pause(); });

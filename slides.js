@@ -11,7 +11,7 @@ window.SLIDES = [
 
   /* ---------- 상반기 ---------- */
   { type: 'mid', t: '상반기', sub: 'JAN — JUN', sc: 'First half' },
-  { type: 'chap', t: '졸업전시', sc: 'Graduation', sub: '2026. 01 — 06', ps: [40, 44, 41, 46, 47], k: 2 },
+  { type: 'chap', t: '마지막 학기..', sc: 'Last semester', sub: '2026. 01 — 06', ps: [40, 44, 41, 46, 47], k: 2 },
   { type: 'fit2', ns: [40, 41] },
   { type: 'split', ns: [44, 47] },
   { type: 'split', ns: [45, 46], w: [2, 3] },
@@ -27,6 +27,7 @@ window.SLIDES = [
 
   /* ---------- 하반기 ---------- */
   { type: 'mid', t: '하반기', sub: 'JUL — DEC', sc: 'Second half' },
+  { type: 'route' },
   { type: 'acc', t: '여행', sub: 'SUMMER 2026', items: [
     { n: 61, t: 'Vietnam', sub: '07. 02 — 07. 08' },
     { n: 72, t: 'Switzerland', sub: '07. 09 — 09. 03' },
@@ -39,7 +40,8 @@ window.SLIDES = [
   { type: 'collage', ns: [50, 51, 53, 54] },
   { type: 'full', n: 55, pos: '50% 20%', tr: 'z' },
   { type: 'full', n: 57, sound: true },
-  { type: 'collage', ns: [56, 58, 59, 60], seq: true },
+  { type: 'collage', ns: [56, 58, 59, 60], seq: true, z: { 58: '50% 38% 1.8' } },
+  { type: 'center', n: 249, sound: true },
   { type: 'collage', ns: [61, 62, 63] },
   { type: 'collage', ns: [64, 65, 66] },
   { type: 'fit2', ns: [67, 68] },
@@ -60,7 +62,6 @@ window.SLIDES = [
   { type: 'split', ns: [108, 112] },
   { type: 'full', n: 110 },
   { type: 'full', n: 116 },
-  { type: 'full', n: 134 },
   { type: 'split', ns: [138, 139, 143] },
   { type: 'split', ns: [140, 142, 144] },
   { type: 'fit2', ns: [147, 146] },
@@ -68,27 +69,32 @@ window.SLIDES = [
   { type: 'collage', ns: [176, 178, 181, 182] },
 
   /* 몰타 */
+  { type: 'say', t: 'Do you have a dream destination?' },
+  { type: 'pic', src: 'media/x/lecture.webp', w: 1000, h: 662 },
   { type: 'hero', n: 123, t: 'Malta', sub: '2026. 08. 07 — 08. 11' },
-  { type: 'collage', ns: [118, 119, 120, 121] },
+  { type: 'where' },
+  { type: 'center', n: 120, tr: 'u' },
+  { type: 'center', n: 118, tr: 'r' },
+  { type: 'center', n: 119, tr: 'c' },
+  { type: 'center', n: 121, tr: 'r' },
   { type: 'collage', ns: [122, 125, 126], seq: true },
   { type: 'collage', ns: [127, 128, 129, 130] },
   { type: 'full', n: 132 },
 
   /* 그리스 */
-  { type: 'hero', n: 170, t: 'Greece', sub: '2026. 08. 26 — 08. 31' },
+  { type: 'hero', n: 170, t: 'Greece', sub: '2026. 08. 26 — 08. 31', script: 'Santorini' },
   { type: 'fit2', ns: [151, 152] },
   { type: 'collage', ns: [153, 154, 155, 156] },
-  { type: 'collage', ns: [157, 158, 159, 160], seq: true },
+  { type: 'collage', ns: [157, 159, 160], seq: true },
   { type: 'collage', ns: [161, 162, 163, 164] },
-  { type: 'collage', ns: [165, 166, 167, 169] },
+  { type: 'collage', ns: [165, 166, 169] },
   { type: 'collage', ns: [171, 173, 174, 175] },
   { type: 'collage', ns: [188, 189, 190, 191, 192, 193] },
 
   /* 우정 */
-  { type: 'chap', t: '우정', sc: 'Friends', ps: [22, 21, 183, 26, 184], k: 2 },
+  { type: 'chap', t: '우정', sc: 'Friends', ps: [22, 184, 183, 239], k: 2 },
   { type: 'full', n: 184 },
   { type: 'full', n: 22 },
-  { type: 'fit2', ns: [21, 26] },
   { type: 'full', n: 239 },
 
   /* 취미 */
@@ -96,8 +102,6 @@ window.SLIDES = [
   { type: 'full', n: 4 },
   { type: 'split', ns: [23, 25] },
   { type: 'split', ns: [31, 90], w: [2, 3] },
-  { type: 'full', n: 78 },
-  { type: 'steps', sc: 'Cookies', ns: [14, 15, 16, 17] },
   { type: 'steps', sc: 'Matcha Basque', ns: [194, 195, 196, 199, 200] },
   { type: 'collage', ns: [197, 207, 209] },
 
@@ -124,7 +128,7 @@ window.SLIDES = [
   { type: 'goals' },
   { type: 'man' },
   { type: 'picks', n: 65 },
-  { type: 'letter', n: 21 },
+  { type: 'letter', n: 239 },
   { type: 'end' },
   { type: 'amen' },
 ];
