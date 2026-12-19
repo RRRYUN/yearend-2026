@@ -420,5 +420,5 @@ let idle; addEventListener('mousemove', () => { document.body.classList.remove('
 const m = location.hash.match(/^#(\d+)(?:\.(\d+))?/);
 const startI = m ? Math.min(slides.length - 1, +m[1] - 1) : 0, startS = m && m[2] ? +m[2] : 0;
 document.fonts.ready.then(() => { fitTitles(); show(startI, startS, 0); setTimeout(prefetch, 1200); });
-window.__deck = { show, slides, get cur() { return cur; }, get step() { return step; } };
+window.__deck = { show, slides, get cur() { return cur; }, get step() { return step; }, get audio() { return curA ? { k: curA._k, paused: curA.paused, t: +curA.currentTime.toFixed(1), src: curA.src.slice(0, 40) } : null; } };
 })();
