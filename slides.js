@@ -1,5 +1,8 @@
 /* 발표 순서. 숫자 = 사진 번호(소스/media.json 순서, 날짜순)
-   type: cover·index·wall·mid·window·acc·hero·full·split·fit2·center·q·end
+   type: cover·index·wall·mid·chap·acc·hero·full·split·fit2·center·collage·steps·sad·ld·music·goals·man·picks·letter·end·amen
+   chap: ps = 장 표지에 흩어 놓는 사진, k = 클릭하면 화면 가득 커지는 사진(ps 안 순서)
+   collage: 같은 날 사진을 자르지 않고 한 장에(seq: true 면 클릭마다 한 장씩)
+   sound: true = 소리 나는 영상
    cap: 사진 위에 넣을 글(받으면 여기에) */
 window.SLIDES = [
   { type: 'cover' },
@@ -7,33 +10,36 @@ window.SLIDES = [
   { type: 'wall', t: '2026 리마인드', sub: '01' },
 
   /* ---------- 상반기 ---------- */
-  { type: 'mid', t: '상반기', sub: 'JAN — JUN' },
-  { type: 'window', t: '연애', sub: '2026. 01 — 06', n: 9 },
+  { type: 'mid', t: '상반기', sub: 'JAN — JUN', sc: 'First half' },
+  { type: 'chap', t: '연애', sc: 'Love', sub: '2026. 01 — 06', ps: [19, 27, 9, 29, 35], k: 2 },
   { type: 'split', ns: [5, 11] },
-  { type: 'split', ns: [18, 21] },
-  { type: 'split', ns: [19, 10] },
+  { type: 'fit2', ns: [10, 18] },
+  { type: 'full', n: 20 },
   { type: 'split', ns: [27, 28, 29] },
-  { type: 'split', ns: [33, 37] },
+  { type: 'split', ns: [33, 35] },
   { type: 'full', n: 36 },
-  { type: 'split', ns: [48, 49] },
+  { type: 'sad', n: 37 },
+  { type: 'ld', ns: [48, 49] },
 
   /* ---------- 하반기 ---------- */
-  { type: 'mid', t: '하반기', sub: 'JUL — DEC' },
+  { type: 'mid', t: '하반기', sub: 'JUL — DEC', sc: 'Second half' },
   { type: 'acc', t: '여행', sub: 'SUMMER 2026', items: [
-    { n: 52, t: 'Vietnam', sub: '07. 02 — 07. 07' },
-    { n: 72, t: 'Switzerland', sub: '07. 09 — 09. 03', pos: '50% 70%' },
-    { n: 123, t: 'Malta', sub: '08. 07 — 08. 11' },
+    { n: 61, t: 'Vietnam', sub: '07. 02 — 07. 08' },
+    { n: 72, t: 'Switzerland', sub: '07. 09 — 09. 03' },
+    { n: 119, t: 'Malta', sub: '08. 07 — 08. 11' },
     { n: 170, t: 'Greece', sub: '08. 26 — 08. 31' },
   ] },
 
-  { type: 'hero', n: 52, t: 'Vietnam', sub: '2026. 07. 02 — 07. 07' },
-  { type: 'split', ns: [53, 55] },
-  { type: 'full', n: 57 },
-  { type: 'fit2', ns: [56, 59] },
-  { type: 'full', n: 62 },
-  { type: 'split', ns: [63, 64] },
-  { type: 'full', n: 65 },
+  /* 베트남 */
+  { type: 'hero', n: 52, t: 'Vietnam', sub: '2026. 07. 02 — 07. 08' },
+  { type: 'collage', ns: [50, 51, 53, 54] },
+  { type: 'full', n: 57, sound: true },
+  { type: 'collage', ns: [55, 56, 58, 59, 60], seq: true },
+  { type: 'collage', ns: [61, 62, 63] },
+  { type: 'collage', ns: [64, 65, 66] },
+  { type: 'fit2', ns: [67, 68] },
 
+  /* 스위스(취리히까지 한 번에) */
   { type: 'hero', n: 72, t: 'Switzerland', sub: '2026. 07. 09 — 09. 03', pos: '50% 72%' },
   { type: 'split', ns: [69, 71] },
   { type: 'full', n: 75 },
@@ -48,53 +54,50 @@ window.SLIDES = [
   { type: 'full', n: 107 },
   { type: 'split', ns: [108, 112] },
   { type: 'full', n: 110 },
-  { type: 'full', n: 113 },
   { type: 'full', n: 116 },
-
-  { type: 'hero', n: 123, t: 'Malta', sub: '2026. 08. 07 — 08. 11' },
-  { type: 'full', n: 120 },
-  { type: 'full', n: 119 },
-  { type: 'fit2', ns: [132, 129] },
-  { type: 'full', n: 130 },
-  { type: 'fit2', ns: [122, 127] },
-
-  { type: 'hero', n: 134, t: 'Zürich', sub: '2026. 08. 12 — 08. 23', pos: '50% 60%' },
+  { type: 'full', n: 134 },
   { type: 'split', ns: [138, 139, 143] },
   { type: 'split', ns: [140, 142, 144] },
   { type: 'fit2', ns: [147, 146] },
   { type: 'full', n: 149 },
+  { type: 'collage', ns: [176, 178, 181, 182] },
 
+  /* 몰타 */
+  { type: 'hero', n: 123, t: 'Malta', sub: '2026. 08. 07 — 08. 11' },
+  { type: 'collage', ns: [118, 119, 120, 121] },
+  { type: 'collage', ns: [122, 125, 126], seq: true },
+  { type: 'collage', ns: [127, 128, 129, 130] },
+  { type: 'full', n: 132 },
+
+  /* 그리스 */
   { type: 'hero', n: 170, t: 'Greece', sub: '2026. 08. 26 — 08. 31' },
-  { type: 'split', ns: [151, 152] },
-  { type: 'full', n: 155 },
-  { type: 'full', n: 156 },
-  { type: 'split', ns: [162, 161] },
-  { type: 'full', n: 164 },
-  { type: 'full', n: 171 },
-  { type: 'fit2', ns: [189, 190] },
-  { type: 'full', n: 160 },
-  { type: 'split', ns: [176, 166, 159] },
-  { type: 'split', ns: [181, 178], w: [3, 4] },
+  { type: 'fit2', ns: [151, 152] },
+  { type: 'collage', ns: [153, 154, 155, 156] },
+  { type: 'collage', ns: [157, 158, 159, 160], seq: true },
+  { type: 'collage', ns: [161, 162, 163, 164] },
+  { type: 'collage', ns: [165, 166, 167, 168, 169] },
+  { type: 'collage', ns: [171, 173, 174, 175] },
+  { type: 'collage', ns: [188, 189, 190, 191, 192, 193] },
 
-  { type: 'window', t: '우정', sub: '', n: 183 },
+  /* 우정 */
+  { type: 'chap', t: '우정', sc: 'Friends', ps: [22, 21, 183, 26, 184], k: 2 },
   { type: 'full', n: 184 },
   { type: 'full', n: 22 },
-  { type: 'fit2', ns: [51, 66] },
+  { type: 'fit2', ns: [21, 26] },
   { type: 'full', n: 239 },
 
-  { type: 'window', t: '취미', sub: '요리 · 베이킹', n: 208 },
+  /* 취미 */
+  { type: 'chap', t: '취미', sc: 'Cook & Bake', sub: '요리 · 베이킹', ps: [17, 196, 208, 207, 4], k: 2 },
   { type: 'full', n: 4 },
   { type: 'split', ns: [23, 25] },
   { type: 'split', ns: [31, 90], w: [2, 3] },
   { type: 'full', n: 78 },
-  { type: 'full', n: 17 },
-  { type: 'split', ns: [16, 197] },
-  { type: 'split', ns: [194, 195, 196] },
-  { type: 'split', ns: [199, 200] },
-  { type: 'center', n: 207 },
+  { type: 'steps', sc: 'Cookies', ns: [14, 15, 16, 17] },
+  { type: 'steps', sc: 'Matcha Basque', ns: [194, 195, 196, 199, 200] },
+  { type: 'collage', ns: [197, 207, 209] },
 
   /* ---------- 졸업전시(한 번에) ---------- */
-  { type: 'window', t: '졸업전시', sub: '2026. 05 — 12', n: 210 },
+  { type: 'chap', t: '졸업전시', sc: 'Graduation', sub: '2026. 05 — 12', ps: [8, 224, 210, 241, 219], k: 2 },
   { type: 'fit2', ns: [40, 41] },
   { type: 'split', ns: [44, 47] },
   { type: 'split', ns: [45, 46], w: [2, 3] },
@@ -116,10 +119,11 @@ window.SLIDES = [
   { type: 'center', n: 186 },
 
   /* ---------- 02 ~ 06 ---------- */
-  { type: 'q', kind: 'music', no: '02', t: '올해 가장<br>많이 들은 음악' },
-  { type: 'q', kind: 'goals', no: '03', t: '2027 목표 &amp;<br>원하는 나의 모습' },
-  { type: 'q', kind: 'list', no: '04', t: '내 남자의 조건' },
-  { type: 'q', kind: 'picks', no: '05', t: '올해의 추천템' },
-  { type: 'q', kind: 'letter', no: '06', t: 'To 311에게' },
+  { type: 'music' },
+  { type: 'goals' },
+  { type: 'man' },
+  { type: 'picks', n: 65 },
+  { type: 'letter', n: 21 },
   { type: 'end' },
+  { type: 'amen' },
 ];
