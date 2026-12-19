@@ -425,3 +425,10 @@ body.moving #pageno{opacity:1}
 
 /* 끝: 2027 굵게 */
 .end-y{font-weight:800;font-size:140px;letter-spacing:-.05em}
+
+/* ===== 12-19 18:45 ===== */
+/* 05: 제목 다시, 1단계에 캡처까지 */
+.t-picks[data-step="1"] .pk-c{opacity:1;transform:none;transition-delay:.3s}
+.t-picks[data-step="2"] .pk-q{transition-delay:.15s}
+/* 짤은 원래 크기보다 키우지 않음 */
+.amen img{height:834px}

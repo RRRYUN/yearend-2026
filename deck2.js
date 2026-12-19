@@ -210,21 +210,21 @@ const B = {
       <div class="old" data-at="5">${ws('Throwback', 120, .9, 'position:absolute;left:80px;top:56px;z-index:3')}<div class="old-f">${xim('media/x/old_slide.webp')}</div></div>` };
   },
 
-  /* 05: 글 없이 사진만. 처음엔 한 장 크게 → 클릭: 두 장 나란히 → 클릭: 판 정리(캡처·QR) */
+  /* 05: 제목 + 사진 한 장 크게 → 클릭: 판 정리(앉은 사진·캡처) → 클릭: QR(제목 아래 칸) */
   picks: s => {
     const [xa, xb] = s.xs, arA = AR(s.n), arB = xa[1] / xa[2], arC = xb[1] / xb[2];
-    const W = 616, g = 24, G = 48, hA = W / arA, hB = W / arB, Hc = hA + g + hB, wC = Hc * arC, Q = hB;
-    const x0 = Math.round((1920 - (W + G + wC + G + Q)) / 2), y0 = Math.round((1080 - Hc) / 2);
-    const bigH = 860, bw = 880, bh = bw / arA;
+    const g = 24, G = 48, y0 = 80, Hc = 1080 - 2 * y0;
+    const W = (Hc - g) / (1 / arA + 1 / arB), hA = W / arA, hB = W / arB, wC = Hc * arC, Q = hB;
+    const xR = 1840 - W, xC = xR - G - wC, bw = 1840 - xC, bh = bw / arA;
     const v = (k, x, y, w, h) => `--x${k}:${Math.round(x)}px;--y${k}:${Math.round(y)}px;--w${k}:${Math.round(w)}px;--h${k}:${Math.round(h)}px;`;
-    const A1 = [64, (1080 - bh) / 2, bw, bh], B1 = [1920 - 64 - bw, (1080 - bw / arB) / 2, bw, bw / arB];
-    const a = v(0, (1920 - bigH * arA) / 2, (1080 - bigH) / 2, bigH * arA, bigH) + v(1, ...A1) + v(2, x0, y0, W, hA);
-    const b = v(0, ...B1) + v(1, ...B1) + v(2, x0, y0 + hA + g, W, hB);
-    return { steps: 2, tr: 'f', html: `
+    const fa = [xR, y0, W, hA], fb = [xR, y0 + hA + g, W, hB];
+    const a = v(0, xC, (1080 - bh) / 2, bw, bh) + v(1, ...fa) + v(2, ...fa);
+    const b = v(0, ...fb) + v(1, ...fb) + v(2, ...fb);
+    return { steps: 2, tr: 'f', html: head('05', '올해의 추천템', 96) + `
       <div class="pk pk-a" style="${a}">${im(s.n)}</div>
       <div class="pk pk-b" style="${b}">${xim(xa[0])}</div>
-      <div class="pk-c" style="left:${Math.round(x0 + W + G)}px;top:${y0}px;width:${Math.round(wC)}px;height:${Math.round(Hc)}px">${xim(xb[0])}</div>
-      <div class="pk-q" style="left:${Math.round(x0 + W + G + wC + G)}px;top:${Math.round(y0 + hA + g)}px;width:${Math.round(Q)}px;height:${Math.round(Q)}px"><div class="qr"><img src="media/x/qr_temu.svg" alt=""></div></div>` };
+      <div class="pk-c" style="left:${Math.round(xC)}px;top:${y0}px;width:${Math.round(wC)}px;height:${Hc}px">${xim(xb[0])}</div>
+      <div class="pk-q" style="left:80px;top:${Math.round(y0 + hA + g)}px;width:${Math.round(Q)}px;height:${Math.round(Q)}px"><div class="qr"><img src="media/x/qr_temu.svg" alt=""></div></div>` };
   },
 
   /* 06 편지: 한 문장씩, 모두 같은 크기로 한 장에 쌓임 */
@@ -269,7 +269,7 @@ const B = {
   say: s => ({ tr: 'f', html: `<div class="say">${rv(s.t, .4)}</div>` }),
 
   /* 받은 사진 한 장(번호 없는 것) */
-  pic: s => { const h = Math.min(1080 - 200, Math.round(1440 * s.h / s.w)), w = Math.round(h * s.w / s.h);
+  pic: s => { const h = Math.min(1080 - 200, s.h, Math.round(1440 * s.h / s.w)), w = Math.round(h * s.w / s.h);   // 원래 크기보다 키우지 않음(안 깨지게)
     return { tr: 'z', html: `<div class="box" style="left:${(1920 - w) / 2}px;top:${(1080 - h) / 2}px;width:${w}px;height:${h}px">${xim(s.src)}</div>` }; },
 
   /* 몰타는 어디? */
@@ -337,9 +337,10 @@ const FLIP = FL.filter((_, i) => i % 2 === 0);        // 실제로 넘기는 사
 const frame = $('.cv-frame', slides[0]); const cvD = $('.cv-d', slides[0]);
 const TODAY = '2026. 12. 19';
 const fmt = d => d ? `${d.slice(0, 4)}. ${d.slice(5, 7)}. ${d.slice(8, 10)}` : TODAY;
-const mk = id => { const e = new Image(); e.alt = ''; e.decoding = 'async'; e.src = `media/f/${id}.webp`; frame.appendChild(e); return e; };
-const flImgs = FLIP.map(mk);
-const LAST = mk(ID(172)); LAST.classList.add('v');
+const hiRes = (id, i) => i < 0;   // 넘기는 사진은 media/f(1600px), 멈추는 마지막 장만 media/w(2560px)
+const mk = (id, i) => { const e = new Image(); e.alt = ''; e.decoding = 'async'; e.src = hiRes(id, i) ? `media/w/${id}.webp` : `media/f/${id}.webp`; frame.appendChild(e); return e; };
+const flImgs = FLIP.map((id, i) => mk(id, i));
+const LAST = mk(ID(172), -1); LAST.classList.add('v');
 addEventListener('load', () => [...flImgs, LAST].forEach(e => e.decode && e.decode().catch(() => {})));
 let flT = [], flA = [];
 function flicker(on) {
