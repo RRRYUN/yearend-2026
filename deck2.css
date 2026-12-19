@@ -1,0 +1,122 @@
+:root{
+  --bg:#0B0B0B;--fg:#F4F3EF;--mute:rgba(244,243,239,.5);--line:rgba(244,243,239,.14);
+  --e:cubic-bezier(.76,0,.2,1);--o:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#000;overflow:hidden}
+body.nocur{cursor:none}
+#stage{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;overflow:hidden;background:var(--bg);color:var(--fg);font-family:'Pretendard',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+
+/* ---------- 글자 ---------- */
+.kr{font-family:'Pretendard';font-weight:800;letter-spacing:-.055em;line-height:1;word-break:keep-all}
+.en{font-family:'Inter Tight','Pretendard';font-weight:800;letter-spacing:-.05em;line-height:.88;text-transform:uppercase;white-space:nowrap}
+.sm{font-family:'Pretendard';font-weight:600;font-size:24px;letter-spacing:-.01em;color:var(--mute);line-height:1.4}
+.num{font-family:'Inter Tight';font-weight:600;font-feature-settings:"tnum";letter-spacing:0}
+.ph-t{opacity:.3}
+
+/* 줄 단위로 아래에서 올라오는 글자 */
+.rv{display:block;overflow:hidden;padding:.04em 0 .1em;margin:-.04em 0 -.1em}
+.rv>span{display:block;transform:translateY(108%);transition:transform 1.15s var(--o);transition-delay:var(--d,.3s)}
+.rv.show>span{transform:none}
+.fd{opacity:0;transition:opacity 1s ease;transition-delay:var(--d,.35s)}
+.fd.show{opacity:1}
+.slide:not(.cur) .rv>span,.slide:not(.cur) .fd{transition-delay:0s}
+
+/* ---------- 슬라이드·넘김 ---------- */
+.slide{position:absolute;inset:0;overflow:hidden;background:var(--bg);visibility:hidden}
+.slide.cur{visibility:visible;z-index:3}
+.slide.out{visibility:visible;z-index:2}
+.slide.cur.in-r{animation:inR 1.15s var(--e) both}
+.slide.cur.in-l{animation:inL 1.15s var(--e) both}
+.slide.cur.in-f{animation:inF 1s ease both}
+.slide.out.out-r{animation:outR 1.15s var(--e) both}
+.slide.out.out-l{animation:outL 1.15s var(--e) both}
+.slide.out::after{content:"";position:absolute;inset:0;background:#000;opacity:0;animation:dim 1.15s var(--e) both;pointer-events:none;z-index:99}
+@keyframes inR{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes inL{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes inF{from{opacity:0}to{opacity:1}}
+@keyframes outR{to{transform:translateX(-16%)}}
+@keyframes outL{to{transform:translateX(16%)}}
+@keyframes dim{to{opacity:.6}}
+
+/* ---------- 사진 ---------- */
+.im{position:absolute;inset:0;overflow:hidden;background:#161616}
+.im>img,.im>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.slide.cur.in-r .im>img,.slide.cur.in-r .im>video{animation:setR 1.8s var(--o) both}
+.slide.cur.in-l .im>img,.slide.cur.in-l .im>video{animation:setL 1.8s var(--o) both}
+.slide.cur.in-f .im>img,.slide.cur.in-f .im>video{animation:setF 2.2s var(--o) both}
+@keyframes setR{from{transform:translateX(14%) scale(1.04)}to{transform:none}}
+@keyframes setL{from{transform:translateX(-14%) scale(1.04)}to{transform:none}}
+@keyframes setF{from{transform:scale(1.05)}to{transform:none}}
+.row{position:absolute;inset:0;display:flex;gap:6px}
+.row .pn{position:relative;flex:1 1 0;overflow:hidden}
+.row .pn:nth-child(2) .im>img,.row .pn:nth-child(2) .im>video{animation-delay:.07s !important}
+.row .pn:nth-child(3) .im>img,.row .pn:nth-child(3) .im>video{animation-delay:.14s !important}
+.box{position:absolute;overflow:hidden}
+.scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.5) 0%,rgba(0,0,0,.18) 32%,rgba(0,0,0,0) 55%)}
+.cap{position:absolute;left:80px;bottom:72px;max-width:1100px;font-weight:700;font-size:44px;letter-spacing:-.035em;line-height:1.3;color:#fff;z-index:5}
+
+/* 큰 제목이 얹힌 사진(나라) */
+.hero-t{position:absolute;left:80px;right:80px;bottom:70px;z-index:5;color:#fff}
+.hero-t .sm{color:rgba(255,255,255,.82);margin-bottom:26px}
+
+/* 창이 열리듯 커지는 사진(장 표지) */
+.win{position:absolute;left:var(--l);top:var(--t);width:var(--w);height:var(--h);overflow:hidden;z-index:1;transition:left 1.5s var(--e),top 1.5s var(--e),width 1.5s var(--e),height 1.5s var(--e)}
+.win .im>img{animation:none !important;transform:scale(1.18);transition:transform 1.5s var(--e)}
+.win.open{left:0;top:0;width:1920px;height:1080px}
+.win.open .im>img{transform:none}
+.wtitle{position:absolute;left:80px;bottom:70px;z-index:2;transition:opacity .6s ease,transform 1.5s var(--e)}
+.wtitle.gone{opacity:0;transform:translateY(40px)}
+
+/* 가운데 글자(반기 표지) */
+.mid{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;z-index:2}
+.mid .rv>span{margin:0 auto}
+
+/* 나라 네 칸(아코디언) */
+.acc{position:absolute;inset:0;display:flex;gap:6px}
+.acc .it{position:relative;flex:1 1 0;overflow:hidden;transition:flex-grow 1.35s var(--e)}
+.acc .it .im>img{transition:filter 1.2s ease}
+.acc:not(.act) .it .im>img{filter:brightness(.5)}
+.acc.act .it{flex-grow:.34}
+.acc.act .it.on{flex-grow:4}
+.acc .lab{position:absolute;left:36px;bottom:44px;color:#fff;transform-origin:left bottom;transition:opacity .5s ease,transform 1.35s var(--e);z-index:2}
+.acc.act .it:not(.on) .lab{opacity:0}
+.acc .it.on .lab{transform:scale(1.85)}
+.acc .it.on .lab .sm{opacity:0}
+.acc-t{transition:opacity .6s ease}
+.acc-t.gone{opacity:0}
+
+/* 한 해 사진 벽 */
+.wall{position:absolute;inset:0;display:grid;grid-template-columns:repeat(20,1fr);grid-template-rows:repeat(12,1fr);gap:3px;transition:filter 1.6s ease}
+.wall img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .9s ease}
+.wall.show img{opacity:1}
+.wall.dimmed{filter:brightness(.26) saturate(.7)}
+.wall-t{transition:opacity .7s ease}
+.wall-t.gone{opacity:0}
+
+/* 표지 */
+.cv-frame{position:absolute;left:1100px;top:80px;width:740px;height:920px;overflow:hidden;background:#141414}
+.cv-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
+.cv-frame img.v{visibility:visible}
+.cv-date{position:absolute;left:26px;bottom:22px;font-size:22px;color:#fff;z-index:3;opacity:0;transition:opacity .4s}
+.cv-date.show{opacity:.92}
+
+/* 목차 */
+.toc{position:absolute;left:760px;right:80px;top:150px}
+.toc .r{display:flex;align-items:baseline;gap:36px;padding:30px 0 32px;border-top:1px solid var(--line)}
+.toc .r:last-child{border-bottom:1px solid var(--line)}
+.toc .n{font-size:22px;color:var(--mute);width:44px;flex:none}
+.toc .t{font-weight:800;font-size:54px;letter-spacing:-.045em;line-height:1.05}
+.toc .s{font-weight:600;font-size:20px;color:var(--mute);margin-top:16px;letter-spacing:-.02em;word-spacing:.1em}
+
+/* 질문 장(02~06) */
+.qh{position:absolute;left:80px;top:80px}
+.qh .num{font-size:26px;color:var(--mute);margin-bottom:28px}
+.qa{position:absolute;left:80px;right:80px;top:470px;bottom:80px}
+.qline{display:flex;align-items:baseline;gap:40px;padding:22px 0;border-top:1px solid var(--line)}
+.qline .num{font-size:22px;color:var(--mute);width:40px;flex:none}
+.qline .kr{font-size:58px;font-weight:750;letter-spacing:-.045em}
+.slot{position:absolute;border:1px dashed rgba(244,243,239,.22);display:flex;align-items:center;justify-content:center;color:var(--mute);font-weight:600;font-size:20px}
+
+#pageno{position:absolute;right:28px;bottom:20px;z-index:200;font-family:'Inter Tight';font-weight:600;font-size:14px;color:rgba(255,255,255,.35);opacity:0;transition:opacity .4s;pointer-events:none}
+body.moving #pageno{opacity:1}
