@@ -198,6 +198,7 @@ const B = {
     const L = [['아직도 잘 모르겠는데..', 'm1'], ['지적인 사람..?', 'm2'], ['다정한 사람..?', 'm2'], ['여전히 삘꽂히는 사람이 좋다....', 'm3']];
     return { steps: 5, tr: 'f', html: head('04', '내 남자의 조건', 96) + `
       <div class="mn">${L.map((l, i) => `<div class="mn-l ${l[1]}" data-at="${i + 1}">${rv(`<div class="kr">${l[0]}</div>`, .05)}</div>`).join('')}</div>
+      <div class="tb" data-at="3">${xim('media/x/meme_twobuttons.webp')}<span class="tb1">지적인 사람</span><span class="tb2">다정한 사람</span></div>
       <div class="old" data-at="5">${ws('Throwback', 120, .9, 'position:absolute;left:80px;top:56px;z-index:3')}<div class="old-f">${xim('media/x/old_slide.webp')}</div></div>` };
   },
 
@@ -267,7 +268,7 @@ let pre = false;
 function prefetch() {
   if (pre) return; pre = true;
   const q = [...new Set($$('.im[data-n]').map(f => ID(+f.dataset.n)).filter(id => M(id).k !== 'vid'))].map(id => `media/w/${id}.webp`);
-  q.push(...SONGS.map(s => s.art), 'media/x/meme_noai.webp', 'media/x/meme_gpt.webp', 'media/x/meme_grow.webp', 'media/x/meme_amen.webp', 'media/x/old_slide.webp');
+  q.push(...SONGS.map(s => s.art), 'media/x/meme_noai.webp', 'media/x/meme_gpt.webp', 'media/x/meme_grow.webp', 'media/x/meme_amen.webp', 'media/x/old_slide.webp', 'media/x/meme_twobuttons.webp');
   let k = 0; const one = () => { if (k >= q.length) return; const i = new Image(); i.onload = i.onerror = one; i.src = q[k++]; };
   for (let j = 0; j < 4; j++) one();
 }

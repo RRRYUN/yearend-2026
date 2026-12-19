@@ -304,3 +304,11 @@ body.moving #pageno{opacity:1}
 .amen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#fff}
 .amen img{height:1000px;width:auto;display:block;transform:scale(.94);opacity:0;transition:transform 1.2s var(--o),opacity .5s ease}
 .slide.cur .amen img{transform:none;opacity:1}
+
+/* 04 두 버튼 짤 */
+.tb{position:absolute;left:1280px;top:116px;width:560px;height:847px;z-index:4;opacity:0;transform:translateY(70px);transition:opacity .6s ease,transform 1.1s var(--o);box-shadow:0 40px 120px rgba(0,0,0,.6)}
+.tb.on{opacity:1;transform:none}
+.t-man[data-step="4"] .tb,.t-man[data-step="5"] .tb{opacity:0;transform:translateY(-40px)}
+.tb span{position:absolute;z-index:2;font-family:'Pretendard';font-weight:800;font-size:28px;letter-spacing:-.04em;color:#111;white-space:nowrap}
+.tb1{left:84px;top:120px;transform:rotate(-11deg)}
+.tb2{left:262px;top:76px;transform:rotate(-7deg)}
