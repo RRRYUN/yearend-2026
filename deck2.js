@@ -15,7 +15,7 @@ const im = (n, pos, snd) => `<div class="im" data-n="${n}"${pos ? ` data-pos="${
 const xim = src => `<div class="im"><img src="${src}" alt="" decoding="async"></div>`;   // 사진 번호 없는 그림(짤·QR)
 const rv = (html, d = .3, cls = '', at) => `<div class="rv ${cls}" style="--d:${d}s"${at != null ? ` data-at="${at}"` : ''}><span>${html}</span></div>`;
 const fd = (html, d = .35, cls = '', at, style = '') => `<div class="fd ${cls}" style="--d:${d}s;${style}"${at != null ? ` data-at="${at}"` : ''}>${html}</div>`;
-const ws = (t, size, d = .6, style = '', cls = '') => `<div class="ws sc ${cls}" style="font-size:${size}px;--d:${d}s;${style}">${t}</div>`;
+const ws = (t, size, d = .6, style = '', cls = '') => `<div class="ws sc ${cls}" style="font-size:${Math.round(size * .4)}px;--d:${d}s;${style.replace(/margin[^;]*;?/g, '')}">(${t})</div>`;
 const lt = (t, d = .5, cls = '', style = '') => `<div class="lt ${cls}" style="--d:${d}s;${style}">${[...t].map((c, i) => `<span class="ch" style="--i:${i}">${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</div>`;
 const cap = s => s.cap ? `<div class="scrim"></div><div class="cap">${rv(s.cap, .55)}</div>` : '';
 const head = (no, t, size = 100) => `<div class="qh">${rv(`<div class="num">${no}</div>`, .3)}${rv(`<div class="kr" style="font-size:${size}px;line-height:1.06">${t}</div>`, .42)}</div>`;
@@ -63,16 +63,10 @@ const artImg = s => `<img src="${s.art}" alt="" onerror="this.onerror=null;this.
 
 const B = {
   cover: () => ({ steps: 1, tr: 'f', html: `
-    ${fd('<span class="cv-d">2026. 12. 19</span>', .2, 'sm num', null, 'position:absolute;left:80px;top:72px;font-size:24px')}
-    <div class="cv-frame fd" style="--d:.1s"></div>
-    <div style="position:absolute;left:80px;bottom:86px">
-      ${rv('<div class="kr" style="font-size:60px;margin-bottom:34px">최혜윤</div>', .35)}
-      ${rv('<div class="en" style="font-size:340px;letter-spacing:-.03em;line-height:.8">2026</div>', .45)}
-      <div style="display:flex;align-items:baseline;gap:30px;margin-top:44px">
-        ${rv('<div class="en" style="font-size:84px;font-weight:800;letter-spacing:.02em">Year in</div>', .62)}
-        <div class="ws sc cv-sc" style="font-size:160px;--d:.95s">Review</div>
-      </div>
-    </div>` }),
+    <div class="cv-frame fd" style="--d:.1s"></div><div class="cv-shade"></div>
+    ${fd('<span class="cv-d">2026. 12. 19</span>', .2, 'num cv-top')}
+    <div class="sw sw-top"><div class="swl">${rv('Year in', .35)}${rv('Review', .42)}</div><div class="swl">${rv('2026', .5)}${rv('(311)', .58)}</div></div>
+    <div class="cv-foot">${fd('<span class="kr" style="font-size:44px">최혜윤</span>', .7)}${fd('<span class="swm">Year-end party<br>The fourth</span>', .8)}</div>` }),
 
   index: () => {
     const rows = [
@@ -80,8 +74,8 @@ const B = {
       ['02', '올해 가장 많이 들은 음악'], ['03', '2027 목표 &amp; 원하는 나의 모습'], ['04', '내 남자의 조건'], ['05', '올해의 추천템'], ['06', 'To. 311에게'],
     ];
     return { tr: 'f', html: `
-      <div style="position:absolute;left:80px;top:150px"><div class="ws sc" style="font-size:120px;margin:0 0 4px 6px;--d:.75s">Table of</div>${rv('<div class="en fitc" style="font-size:112px">Contents</div>', .3)}</div>
-      <div class="toc">${rows.map((r, i) => `<div class="fd r" style="--d:${.35 + i * .08}s"><div class="n num">${r[0]}</div><div><div class="t">${r[1]}</div>${r[2] ? `<div class="s">${r[2]}</div>` : ''}</div></div>`).join('')}</div>` };
+      <div class="toc2">${rows.map((r, i) => `<div class="fd r" style="--d:${.2 + i * .07}s"><div><div class="t">${r[1]}</div>${r[2] ? `<div class="s">${r[2]}</div>` : ''}</div><div class="n">(${r[0]})</div></div>`).join('')}</div>
+      <div class="cv-foot">${fd('<span class="swm">Table<br>of contents</span>', .6)}${fd('<span class="swm" style="text-align:right">2026<br>Year in review</span>', .7)}</div>` };
   },
 
   wall: s => ({ steps: 1, tr: 'f', html: `
@@ -95,7 +89,7 @@ const B = {
   /* 아멘(맨 끝) */
   amen: () => ({ tr: 'n', html: `<div class="amen"><img src="media/x/meme_amen.webp" alt=""></div>` }),
 
-  mid: s => ({ tr: 'f', html: `<div class="mid">${rv(`<div class="num" style="font-size:28px;color:var(--mute);margin-bottom:40px">${s.sub}</div>`, .3)}${rv(`<div class="kr" style="font-size:300px">${s.t}</div>`, .42)}${s.sc ? ws(s.sc, 170, 1.05, 'margin-top:-34px') : ''}</div>` }),
+  mid: s => ({ tr: 'f', html: `<div class="sw sw-r">${rv(`<span class="kr" style="font-size:230px;font-weight:700">${s.t}</span>`, .3)}${rv(`(${s.sc || s.sub})`, .45)}</div><div class="cv-foot">${fd(`<span class="swm">${s.sub}</span>`, .6)}${fd('<span class="swm" style="text-align:right">2026<br>Year in review</span>', .7)}</div>` }),
 
   /* 장 표지: 사진 다섯 장이 흩어져 올라오고, 클릭하면 한 장이 화면 가득 */
   chap: s => {
@@ -111,7 +105,7 @@ const B = {
       const c = `<div class="cd${i === k ? ' k' : ''}" style="left:${Math.round(x)}px;top:${Math.round(y)}px;width:${Math.round(w)}px;height:${Math.round(h)}px;--i:${i};--fx:${dx * 1100}px;--fy:${-260 + i * 90}px">${im(n)}</div>`;
       x += w + g; return c;
     }).join('');
-    return { steps: 1, tr: 'f', html: `<div class="chap">${cards}</div>
+    return { steps: s.dday ? 2 : 1, tr: 'f', html: `<div class="chap">${cards}</div>${s.dday ? `<div class="scrim dd-s" data-at="2"></div><div class="dday" data-at="2">${rv(`<span class="kr">${s.dday}</span>`, .15)}</div>` : ''}
       <div class="ctitle">${s.sub ? rv(`<div class="sm num" style="margin-bottom:26px">${s.sub}</div>`, .5) : ''}${rv(`<div class="kr" style="font-size:${s.t.length > 2 ? 230 : 290}px">${s.t}</div>`, .6)}${ws(s.sc, s.sc.length > 8 ? 170 : 230, 1.1, '', 'csc')}</div>` };
   },
 
@@ -222,7 +216,7 @@ const B = {
     const hearts = Array.from({ length: 46 }, (_, i) => { const a = (i * 137.5) % 360 * Math.PI / 180, r = 380 + (i * 53) % 520;
       return `<i style="--x0:${1180 + (i * 29) % 160}px;--y0:${860 + (i * 17) % 60}px;--tx:${Math.round(Math.cos(a) * r)}px;--ty:${Math.round(Math.sin(a) * r * .8 - 260)}px;--rt:${(i * 47) % 70 - 35}deg;--s:${34 + (i * 23) % 50}px;--dl:${(i % 12) * .035}s;--du:${2.2 + (i % 5) * .25}s">🩷</i>`; }).join('');
     return { steps: k, tr: 'f', html: `<div class="lw-ph">${im(s.n)}</div>
-      <div class="lw-h">${ws('To.', 190, .5)}${rv('<div class="kr">311에게</div>', .75)}</div>
+      <div class="lw-h">${rv('<div class="kr">To. 311에게</div>', .6)}</div>
       <div class="lw">${body}<span class="from" data-at="${k}">From. 혜윤</span></div>
       <div class="hearts" data-at="${k}">${hearts}</div>` };
   },

@@ -11,10 +11,14 @@ window.SLIDES = [
 
   /* ---------- 상반기 ---------- */
   { type: 'mid', t: '상반기', sub: 'JAN — JUN', sc: 'First half' },
-  { type: 'chap', t: '연애', sc: 'Love', sub: '2026. 01 — 06', ps: [19, 27, 9, 29, 35], k: 2 },
+  { type: 'chap', t: '졸업전시', sc: 'Graduation', sub: '2026. 01 — 06', ps: [40, 44, 41, 46, 47], k: 2 },
+  { type: 'fit2', ns: [40, 41] },
+  { type: 'split', ns: [44, 47] },
+  { type: 'split', ns: [45, 46], w: [2, 3] },
+  { type: 'center', n: 8 },
+  { type: 'chap', t: '연애', sc: 'Love', sub: '2026. 01 — 06', ps: [27, 11, 168, 29, 35], k: 2, dday: '🩷 675일' },
   { type: 'split', ns: [5, 11] },
   { type: 'fit2', ns: [10, 18] },
-  { type: 'full', n: 20 },
   { type: 'split', ns: [27, 28, 29] },
   { type: 'split', ns: [33, 35] },
   { type: 'full', n: 36 },
@@ -33,8 +37,9 @@ window.SLIDES = [
   /* 베트남 */
   { type: 'hero', n: 52, t: 'Vietnam', sub: '2026. 07. 02 — 07. 08' },
   { type: 'collage', ns: [50, 51, 53, 54] },
+  { type: 'full', n: 55, pos: '50% 20%', tr: 'z' },
   { type: 'full', n: 57, sound: true },
-  { type: 'collage', ns: [55, 56, 58, 59, 60], seq: true },
+  { type: 'collage', ns: [56, 58, 59, 60], seq: true },
   { type: 'collage', ns: [61, 62, 63] },
   { type: 'collage', ns: [64, 65, 66] },
   { type: 'fit2', ns: [67, 68] },
@@ -75,7 +80,7 @@ window.SLIDES = [
   { type: 'collage', ns: [153, 154, 155, 156] },
   { type: 'collage', ns: [157, 158, 159, 160], seq: true },
   { type: 'collage', ns: [161, 162, 163, 164] },
-  { type: 'collage', ns: [165, 166, 167, 168, 169] },
+  { type: 'collage', ns: [165, 166, 167, 169] },
   { type: 'collage', ns: [171, 173, 174, 175] },
   { type: 'collage', ns: [188, 189, 190, 191, 192, 193] },
 
@@ -96,12 +101,8 @@ window.SLIDES = [
   { type: 'steps', sc: 'Matcha Basque', ns: [194, 195, 196, 199, 200] },
   { type: 'collage', ns: [197, 207, 209] },
 
-  /* ---------- 졸업전시(한 번에) ---------- */
-  { type: 'chap', t: '졸업전시', sc: 'Graduation', sub: '2026. 05 — 12', ps: [8, 224, 210, 241, 219], k: 2 },
-  { type: 'fit2', ns: [40, 41] },
-  { type: 'split', ns: [44, 47] },
-  { type: 'split', ns: [45, 46], w: [2, 3] },
-  { type: 'center', n: 8 },
+  /* ---------- 졸업전시(하반기: 전시) ---------- */
+  { type: 'chap', t: '졸업전시', sc: 'Graduation', sub: '2026. 11 — 12', ps: [210, 224, 219, 241, 213], k: 2 },
   { type: 'split', ns: [211, 213] },
   { type: 'full', n: 212 },
   { type: 'fit2', ns: [216, 217] },

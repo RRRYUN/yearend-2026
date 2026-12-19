@@ -312,3 +312,36 @@ body.moving #pageno{opacity:1}
 .tb span{position:absolute;z-index:2;font-family:'Pretendard';font-weight:800;font-size:28px;letter-spacing:-.04em;color:#111;white-space:nowrap}
 .tb1{left:84px;top:120px;transform:rotate(-11deg)}
 .tb2{left:262px;top:76px;transform:rotate(-7deg)}
+
+/* ===== 17:45 스위스 그로테스크로(참고 이미지) ===== */
+.en,.sc,.sw,.swm{font-family:'Inter Tight','Pretendard';font-variation-settings:normal}
+.en{font-weight:500;letter-spacing:-.045em;line-height:.88;text-transform:uppercase}
+.sc{font-weight:500;letter-spacing:-.03em;line-height:1;text-transform:uppercase;color:var(--fg)}
+.hero-t .en,.acc .en{font-variation-settings:normal;text-shadow:none}
+.mu-t,.mu-tt{font-family:'Inter Tight';font-weight:500;letter-spacing:-.04em;text-transform:uppercase}
+.mu-r{font-size:200px}
+.sw{position:absolute;left:64px;right:64px;z-index:4;font-weight:500;letter-spacing:-.05em;line-height:.86;text-transform:uppercase;font-size:200px}
+.sw-top{top:96px}
+.swl{display:flex;justify-content:space-between}
+.sw .rv{display:inline-block}
+.sw-r{top:64px;text-align:right}
+.sw-r .rv{display:block}
+.swm{font-weight:500;font-size:18px;line-height:1.25;letter-spacing:.01em;text-transform:uppercase;color:var(--fg);display:block}
+.cv-top{position:absolute;left:64px;top:44px;font-size:18px;z-index:4;color:var(--fg)}
+.cv-frame{left:0 !important;top:0 !important;width:1920px !important;height:1080px !important;background:#0B0B0B}
+.cv-shade{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(to bottom,rgba(11,11,11,.94) 0%,rgba(11,11,11,.7) 30%,rgba(11,11,11,.12) 58%,rgba(11,11,11,.2) 78%,rgba(11,11,11,.75) 100%)}
+.cv-foot{position:absolute;left:64px;right:64px;bottom:44px;display:flex;justify-content:space-between;align-items:flex-end;z-index:4}
+.toc,.toc2 .s{word-spacing:.05em}
+.toc2{position:absolute;left:64px;right:64px;top:52px}
+.toc2 .r{display:flex;justify-content:space-between;align-items:flex-start;padding:0 0 14px}
+.toc2 .t{font-weight:600;font-size:64px;letter-spacing:-.05em;line-height:1.05}
+.toc2 .n{font-family:'Inter Tight';font-weight:500;font-size:64px;letter-spacing:-.04em;line-height:1.05}
+.toc2 .s{font-weight:500;font-size:22px;color:var(--mute);margin:12px 0 10px;letter-spacing:-.02em}
+.qh .num{font-family:'Inter Tight';font-weight:500;font-size:30px;color:var(--fg)}
+
+.cv-frame{z-index:1 !important;isolation:isolate}
+.ctitle .csc{left:100%;bottom:10%;margin-left:30px;white-space:nowrap}
+.dday{position:absolute;left:80px;bottom:70px;z-index:7}
+.dday .kr{font-size:200px;font-weight:700;color:#fff;letter-spacing:-.05em}
+.dd-s{z-index:6;opacity:0;transition:opacity .8s ease}
+.dd-s.on{opacity:1}
