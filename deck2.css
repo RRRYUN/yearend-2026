@@ -369,3 +369,59 @@ body.moving #pageno{opacity:1}
 .wh.zm .wh-dot{transform:scale(.45)}
 .wh-t{position:absolute;left:1010px;top:560px;opacity:0;transition:opacity .8s ease 1.2s}
 .wh-t.on{opacity:1}
+
+/* ===== 12-19 18:20 ===== */
+/* 02 노래: 3곡 */
+.t-music[data-step="4"] .mu-s{opacity:0}
+.mu-all{top:330px;gap:48px}
+.mu-row{width:400px}
+.mu-sq{width:400px;height:400px}
+.mu-rr{font-size:72px}
+.mu-tt{font-size:42px}
+.mu-aa{font-size:24px}
+
+/* 03 목표: 번호와 글 같은 크기·같은 기준선, 줄 높이 같게 */
+.gl{display:grid;grid-template-columns:112px 1fr;align-items:baseline;gap:0;padding:40px 0 38px;border-top:1px solid var(--line)}
+.gl:last-child{border-bottom:1px solid var(--line)}
+.gl-n{font-family:'Inter Tight','Pretendard';font-weight:600;font-size:56px;letter-spacing:-.04em;line-height:1;font-feature-settings:"tnum";color:var(--fg);width:auto}
+.gl-t{font-size:56px;line-height:1;letter-spacing:-.045em}
+.gw{border-top:1px solid var(--line);padding-top:40px}
+.gw-l{font-weight:600;font-size:28px;line-height:1;color:var(--mute);letter-spacing:-.02em;margin-bottom:34px}
+.gw-t{font-size:76px;line-height:1.14}
+.gw-s{font-weight:600;font-size:32px;color:var(--mute);margin-top:26px;letter-spacing:-.02em}
+
+/* 05 추천템: 한 장 크게 → 두 장 → 판 정리 */
+.pk{position:absolute;overflow:hidden;left:var(--x0);top:var(--y0);width:var(--w0);height:var(--h0);transition:left 1.25s var(--e),top 1.25s var(--e),width 1.25s var(--e),height 1.25s var(--e),opacity .8s ease,transform 1.25s var(--e)}
+.t-picks[data-step="1"] .pk{left:var(--x1);top:var(--y1);width:var(--w1);height:var(--h1)}
+.t-picks[data-step="2"] .pk{left:var(--x2);top:var(--y2);width:var(--w2);height:var(--h2)}
+.pk-b{opacity:0;transform:translateX(160px)}
+.t-picks[data-step="1"] .pk-b,.t-picks[data-step="2"] .pk-b{opacity:1;transform:none}
+.pk-c,.pk-q{position:absolute;opacity:0;transform:translateY(80px);transition:opacity .8s ease,transform 1.3s var(--o)}
+.pk-c{overflow:hidden}
+.t-picks[data-step="2"] .pk-c{opacity:1;transform:none;transition-delay:.3s}
+.t-picks[data-step="2"] .pk-q{opacity:1;transform:none;transition-delay:.5s}
+.pk-q .qr{width:100%;height:100%}
+
+/* 세 장(311 친구들) */
+.tri{position:absolute;overflow:hidden}
+.tri .im>img{animation:none !important}
+.tri-a{opacity:0;transform:translateY(70px);transition:opacity .8s ease,transform 1.3s var(--o)}
+.tri-a.on{opacity:1;transform:none;transition-delay:calc(.2s + var(--i) * .14s)}
+.tri-c{clip-path:inset(0 100% 0 0);transition:clip-path 1.4s var(--e)}
+.tri-c.on{clip-path:inset(0)}
+.tri-c .im>img{transform:scale(1.14);transition:transform 2.4s var(--o)}
+.tri-c.on .im>img{transform:none}
+
+/* 01 제일 큰 사건 */
+.ev-t{position:absolute;left:72px;top:300px}
+.ev-t .kr{font-size:320px;line-height:1;letter-spacing:-.06em}
+.ev-s{position:absolute;left:80px;right:80px;bottom:84px;display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:40px}
+.ev-c{border-top:1px solid var(--line);padding-top:26px;opacity:0;transform:translateY(50px);transition:opacity .7s ease,transform 1.2s var(--o)}
+.ev-c.on{opacity:1;transform:none;transition-delay:calc(var(--i) * .2s)}
+.ev-l{font-weight:600;font-size:30px;line-height:1;color:var(--mute);letter-spacing:-.02em}
+.ev-n{display:flex;align-items:baseline;gap:12px;margin-top:24px;white-space:nowrap}
+.ev-n .cnt{font-family:'Inter Tight','Pretendard';font-weight:700;font-size:150px;letter-spacing:-.05em;line-height:.9;font-feature-settings:"tnum"}
+.ev-u{font-weight:800;font-size:64px;letter-spacing:-.04em}
+
+/* 끝: 2027 굵게 */
+.end-y{font-weight:800;font-size:140px;letter-spacing:-.05em}

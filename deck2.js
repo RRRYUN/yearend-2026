@@ -52,10 +52,8 @@ function rows(ars, W, Hm, g, maxRows = 3) {
 }
 const pile = (b, i) => `--dx:${Math.round(960 - b.x - b.w / 2)}px;--dy:${Math.round(540 - b.y - b.h / 2)}px;--r:${(((i * 37) % 11) - 5) * 1.2}deg;--i:${i}`;
 
-/* 02 노래(5위 → 1위) */
+/* 02 노래(3위 → 1위) */
 const SONGS = [
-  { k: 'toxic', r: 5, t: 'toxic till the end', a: 'ROSÉ', c: 20, p: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/45/15/49/451549d8-ddd7-dad4-0f3d-588a0c9d1b98/mzaf_17766988925119316702.plus.aac.p.m4a', art: 'https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2d/14/66/2d14661b-345b-d0f3-4e86-56ef626e68aa/075679629203.jpg/1000x1000bb.jpg' },
-  { k: 'alot', r: 4, t: 'A LOT', a: 'John K', c: 24, p: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c5/22/18/c52218da-d6cf-0499-2afa-6406b53dda92/mzaf_3559015239327050115.plus.aac.p.m4a', art: 'https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/a0/c4/21/a0c421af-4bf0-8c45-31c9-5ce4b1c4d86c/886449770496.jpg/1000x1000bb.jpg' },
   { k: 'sunny', r: 3, t: 'Sunny Isles', a: 'Daniel Seavey', c: 27, p: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2a/07/af/2a07af89-533c-c522-d5ed-29d0e7c2a948/mzaf_6507132178408605401.plus.aac.p.m4a', art: 'https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/43/74/37/4374374d-0c71-1653-8456-9cc856a8acbf/075679624864.jpg/1000x1000bb.jpg' },
   { k: 'lessthan', r: 2, t: 'Less than a Lover', a: 'JENNIE', c: 31, p: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e9/53/b8/e953b8de-e72a-d2f9-b416-c4c4d1281134/mzaf_14344586424514115122.plus.aac.p.m4a', art: 'https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8d/ac/90/8dac9090-2a14-20d9-ed97-6a35ad299beb/196874620281.jpg/1000x1000bb.jpg' },
   { k: 'roses', r: 1, t: 'Roses', a: 'The Chainsmokers', c: 35, p: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/53/55/a3/5355a39b-3de3-7f8c-a78b-108a9e5322c6/mzaf_1619770748986638926.plus.aac.p.m4a', art: 'https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/5e/5c/ea/5e5cead2-a482-48ef-8134-f725c2b49202/mzm.lydeceiv.jpg/1000x1000bb.jpg' },
@@ -85,9 +83,9 @@ const B = {
 
   end: () => ({ tr: 'f', html: `
     <div class="wall dimmed">${WALL.map((id, i) => `<img src="media/sq/${id}.jpg" alt="" style="transition-delay:${((i % 20) + Math.floor(i / 20)) * 26}ms">`).join('')}</div>
-    <div class="mid">${rv('<div class="kr" style="font-size:210px">수고했어, 311🩷</div>', .6)}<div style="display:flex;align-items:baseline;justify-content:center;gap:30px;margin-top:40px"><div class="ws sc" style="font-size:130px;--d:1s">See you in</div>${rv('<div class="en" style="font-size:104px">2027</div>', .85)}</div></div>` }),
+    <div class="mid">${rv('<div class="kr" style="font-size:210px">수고했어, 311🩷</div>', .6)}<div style="display:flex;align-items:baseline;justify-content:center;gap:30px;margin-top:40px"><div class="ws sc" style="font-size:130px;--d:1s">See you in</div>${rv('<div class="en end-y">2027</div>', .85)}</div></div>` }),
 
-  /* 아멘(맨 끝) */
+  /* 아멘(제일 큰 사건 → 02 사이) */
   amen: () => ({ tr: 'n', html: `<div class="amen"><img src="media/x/meme_amen.webp" alt=""></div>` }),
 
   mid: s => ({ tr: 'f', html: `<div class="sw sw-r">${rv(`<span class="kr" style="font-size:230px;font-weight:700">${s.t}</span>`, .3)}${rv(`(${s.sc || s.sub})`, .45)}</div><div class="cv-foot">${fd(`<span class="swm">${s.sub}</span>`, .6)}${fd('<span class="swm" style="text-align:right">2026<br>Year in review</span>', .7)}</div>` }),
@@ -121,6 +119,22 @@ const B = {
   full: s => ({ html: im(s.n, s.pos, s.sound) + cap(s) }),
 
   split: s => ({ html: `<div class="row">${s.ns.map((n, i) => `<div class="pn" style="flex-grow:${s.w ? s.w[i] : 1}">${im(n, s.pos && s.pos[i])}</div>`).join('')}</div>` + cap(s) }),
+
+  /* 세 장: 왼쪽 두 장 위아래(들어오면 바로), 오른쪽 한 장 크게(클릭) — 자르지 않음 */
+  trio: s => {
+    const [a, b, c] = s.ns.map(AR), g = 24, q = 1 / (1 / a + 1 / b);
+    let H = 952; if ((H - g) * q + g + H * c > 1792) H = (1792 - g + g * q) / (q + c);
+    const w = (H - g) * q, wc = H * c, x0 = (1920 - (w + g + wc)) / 2, y0 = (1080 - H) / 2;
+    const bx = [[x0, y0, w, w / a], [x0, y0 + w / a + g, w, w / b], [x0 + w + g, y0, wc, H]];
+    return { steps: 1, tr: 'f', html: s.ns.map((n, i) => { const [x, y, ww, hh] = bx[i].map(Math.round);
+      return `<div class="tri ${i < 2 ? 'tri-a' : 'tri-c'}" data-at="${i < 2 ? 0 : 1}" style="left:${x}px;top:${y}px;width:${ww}px;height:${hh}px;--i:${i}">${im(n)}</div>`; }).join('') };
+  },
+
+  /* 01 리마인드 — 제일 큰 사건(클릭: 큰 글자 → 숫자) */
+  event: s => ({ steps: 2, tr: 'u', html: `
+    <div class="qh">${rv('<div class="num">01</div>', .3)}${rv(`<div class="kr" style="font-size:72px;line-height:1.1">${s.t}</div>`, .42)}</div>
+    <div class="ev-t" data-at="1">${rv(`<div class="kr">${s.big}</div>`, .05)}</div>
+    <div class="ev-s">${s.stats.map((x, i) => `<div class="ev-c" data-at="2" style="--i:${i}"><div class="ev-l">${x[0]}</div><div class="ev-n"><span class="cnt" data-to="${x[1]}">0</span><span class="ev-u">${x[2]}</span></div></div>`).join('')}</div>` }),
 
   fit2: s => {
     const ms = s.ns.map(n => M(ID(n))); const gap = 36; let W = 902;
@@ -164,26 +178,25 @@ const B = {
       <div class="ld-end" data-at="2">${ws('Still us', 190, .9)}</div>` }; },
 
   /* 02 */
-  music: () => ({ steps: 6, tr: 'f', html: `
-    <div class="qh">${rv('<div class="num">02</div>', .3)}${rv('<div class="kr" style="font-size:72px;line-height:1.1">올해 가장 많이 들은 음악</div>', .42)}${rv('<div class="kr" style="font-size:30px;font-weight:600;color:var(--mute);margin-top:22px;letter-spacing:-.03em">(과제하느라 노래도 잘 안 들었지만..)</div>', .55)}</div>
-    <div class="mu-intro">${rv('<div class="en" style="font-size:330px">Top 5</div>', .5)}${ws('Most played', 170, 1, 'margin:-40px 0 0 300px')}</div>
+  music: () => ({ steps: SONGS.length + 1, tr: 'f', html: `
+    <div class="qh">${rv('<div class="num">02</div>', .3)}${rv('<div class="kr" style="font-size:72px;line-height:1.1">올해 가장 많이 들은 음악</div>', .42)}</div>
+    <div class="mu-intro">${rv(`<div class="en" style="font-size:330px">Top ${SONGS.length}</div>`, .5)}${ws('Most played', 170, 1, 'margin:-40px 0 0 300px')}</div>
     ${SONGS.map((s, i) => `<div class="mu-s" data-i="${i + 1}">
       <div class="mu-disc"><i style="background-image:url('${s.art}')"></i></div>
       <div class="mu-art">${artImg(s)}</div>
-      <div class="mu-txt"><div class="en mu-r">No.${s.r}</div><div class="mu-t">${s.t}</div><div class="mu-a">${s.a}</div><div class="mu-c num">${s.c}회 재생</div></div>
+      <div class="mu-txt"><div class="en mu-r">No.${s.r}</div><div class="mu-t">${s.t}</div><div class="mu-a">${s.a}</div></div>
     </div>`).join('')}
     <div class="mu-all">${[...SONGS].reverse().map((s, i) => `<div class="mu-row" style="--i:${i}"><div class="mu-sq">${artImg(s)}</div><div class="en mu-rr">No.${s.r}</div><div class="mu-tt">${s.t}</div><div class="mu-aa">${s.a}</div></div>`).join('')}</div>` }),
 
   /* 03 */
   goals: () => {
-    const G = [['영어 공부 열심히 하기~~', '해외취직도 고민중'], ['책 열심히 읽깅', ''], ['레전드 섹시 핫걸이 되어보기', '(젊을 때 즐기자..)']];
+    const G = ['영어 공부 열심히 하기~~', '책 열심히 읽깅', '레전드 섹시 핫걸이 되어보기'];
     return { steps: 6, tr: 'f', html: head('03', '2027 목표 &amp;<br>원하는 나의 모습', 96) + `
-      <div class="gl-w">${G.map((g, i) => `<div class="gl fd" data-at="${i + 1}" style="--d:.05s"><div class="en gl-n">0${i + 1}</div><div><div class="kr gl-t">${g[0]}</div>${g[1] ? `<div class="gl-s">${g[1]}</div>` : ''}</div></div>`).join('')}</div>
-      <div class="gw" data-at="4">${fd('<div class="sm" style="margin-bottom:18px">원하는 나의 모습</div>', .1)}${ws('Level up', 150, .3, 'margin:0 0 -10px -6px')}${rv('<div class="kr" style="font-size:76px;line-height:1.14">AI한테 끌려가지<br>않는 사람</div>', .2)}${rv('<div class="gl-s" style="font-size:36px;margin-top:22px">능력 업그레이드~~</div>', .45)}</div>
+      <div class="gl-w">${G.map((g, i) => `<div class="gl fd" data-at="${i + 1}" style="--d:.05s"><div class="gl-n">0${i + 1}</div><div class="kr gl-t">${g}</div></div>`).join('')}</div>
+      <div class="gw" data-at="4">${fd('<div class="gw-l">원하는 나의 모습</div>', .1)}${rv('<div class="kr gw-t">AI한테 끌려가지<br>않는 사람</div>', .2)}${rv('<div class="gw-s">능력 업그레이드~~</div>', .45)}</div>
       <div class="memes" data-at="5">
         <div class="mm" style="left:250px;top:150px;width:640px;height:631px;--r:-4deg;--i:0">${xim('media/x/meme_noai.webp')}</div>
         <div class="mm" style="left:1030px;top:190px;width:640px;height:640px;--r:3deg;--i:1">${xim('media/x/meme_gpt.webp')}</div>
-        ${ws('Reality..', 170, .9, 'position:absolute;left:820px;top:830px;z-index:5')}
       </div>
       <div class="memes" data-at="6"><div class="mm big" style="left:${(1920 - 736) / 2}px;top:80px;width:736px;height:920px;--r:0deg;--i:0">${xim('media/x/meme_grow.webp')}</div></div>` };
   },
@@ -197,18 +210,29 @@ const B = {
       <div class="old" data-at="5">${ws('Throwback', 120, .9, 'position:absolute;left:80px;top:56px;z-index:3')}<div class="old-f">${xim('media/x/old_slide.webp')}</div></div>` };
   },
 
-  /* 05 */
-  picks: s => ({ steps: 2, tr: 'f', html: head('05', '올해의 추천템', 96) + `
-    <div class="pk-ph" data-at="1">${im(s.n)}</div>
-    <div class="pk-t" data-at="1">${ws('Vietnam', 120, .5, 'margin-bottom:10px')}${rv('<div class="kr" style="font-size:64px;line-height:1.24">베트남에서 311 &amp; 뭇여성들의<br>마음을 뺏은 그 속눈썹..!</div>', .3)}</div>
-    <div class="pk-qr" data-at="2"><div class="qr"><img src="media/x/qr_temu.svg" alt=""></div><div><div class="kr" style="font-size:40px">폰으로 찍으면 바로</div><div class="num" style="font-size:24px;color:var(--mute);margin-top:14px">share.temu.com/1l22NUZUYpA</div></div></div>` }),
+  /* 05: 글 없이 사진만. 처음엔 한 장 크게 → 클릭: 두 장 나란히 → 클릭: 판 정리(캡처·QR) */
+  picks: s => {
+    const [xa, xb] = s.xs, arA = AR(s.n), arB = xa[1] / xa[2], arC = xb[1] / xb[2];
+    const W = 616, g = 24, G = 48, hA = W / arA, hB = W / arB, Hc = hA + g + hB, wC = Hc * arC, Q = hB;
+    const x0 = Math.round((1920 - (W + G + wC + G + Q)) / 2), y0 = Math.round((1080 - Hc) / 2);
+    const bigH = 860, bw = 880, bh = bw / arA;
+    const v = (k, x, y, w, h) => `--x${k}:${Math.round(x)}px;--y${k}:${Math.round(y)}px;--w${k}:${Math.round(w)}px;--h${k}:${Math.round(h)}px;`;
+    const A1 = [64, (1080 - bh) / 2, bw, bh], B1 = [1920 - 64 - bw, (1080 - bw / arB) / 2, bw, bw / arB];
+    const a = v(0, (1920 - bigH * arA) / 2, (1080 - bigH) / 2, bigH * arA, bigH) + v(1, ...A1) + v(2, x0, y0, W, hA);
+    const b = v(0, ...B1) + v(1, ...B1) + v(2, x0, y0 + hA + g, W, hB);
+    return { steps: 2, tr: 'f', html: `
+      <div class="pk pk-a" style="${a}">${im(s.n)}</div>
+      <div class="pk pk-b" style="${b}">${xim(xa[0])}</div>
+      <div class="pk-c" style="left:${Math.round(x0 + W + G)}px;top:${y0}px;width:${Math.round(wC)}px;height:${Math.round(Hc)}px">${xim(xb[0])}</div>
+      <div class="pk-q" style="left:${Math.round(x0 + W + G + wC + G)}px;top:${Math.round(y0 + hA + g)}px;width:${Math.round(Q)}px;height:${Math.round(Q)}px"><div class="qr"><img src="media/x/qr_temu.svg" alt=""></div></div>` };
+  },
 
   /* 06 편지: 한 문장씩, 모두 같은 크기로 한 장에 쌓임 */
   letter: s => {
     const P = [
       [['얘들아 안녕!'], ['우리가 어느덧 10년째 함께하는 해가 다가왔다니', '시간이 정말 야속하다~~']],
-      [['언제나 각자의 위치에서, 누구보다 열심히 살아가는 내 친구들,', '너희는 정말 멋진 사람들이야.']],
-      [['서로 응원하며 10년이라는 긴 시간을 너희와 함께 해서 새삼 행복하다.'], ['우리 내년에도 내후년에도 할머니가 되어서도', '지금처럼 서로의 행복을 빌어주고, 슬픈 일은 함께 나누며', '인생을 잘 살아가보자']],
+      [['언제나 각자의 위치에서, 누구보다 열심히 살아가는 내 친구들,'], ['너희는 정말 멋진 사람들이야.']],
+      [['서로 응원하며 10년이라는 긴 시간을 너희와 함께 해서 새삼 행복하다.'], ['우리 내년에도 내후년에도 할머니가 되어서도'], ['지금처럼 서로의 행복을 빌어주고, 슬픈 일은 함께 나누며', '인생을 잘 살아가보자']],
       [['311, 너희 모두의 사랑, 커리어, 행복 -', '인생의 모든 부분을 응원할게']],
       [['2026년도 수고 많았어'], ['사랑한다 얘들아!!']],
     ];
@@ -296,7 +320,7 @@ let pre = false;
 function prefetch() {
   if (pre) return; pre = true;
   const q = [...new Set($$('.im[data-n]').map(f => ID(+f.dataset.n)).filter(id => M(id).k !== 'vid'))].map(id => `media/w/${id}.webp`);
-  q.push(...SONGS.map(s => s.art), 'media/x/meme_noai.webp', 'media/x/meme_gpt.webp', 'media/x/meme_grow.webp', 'media/x/meme_amen.webp', 'media/x/old_slide.webp', 'media/x/meme_twobuttons.webp');
+  q.push(...SONGS.map(s => s.art), 'media/x/meme_noai.webp', 'media/x/meme_gpt.webp', 'media/x/meme_grow.webp', 'media/x/meme_amen.webp', 'media/x/old_slide.webp', 'media/x/meme_twobuttons.webp', 'media/x/pick_sit.webp', 'media/x/pick_temu.webp');
   let k = 0; const one = () => { if (k >= q.length) return; const i = new Image(); i.onload = i.onerror = one; i.src = q[k++]; };
   for (let j = 0; j < 4; j++) one();
 }
@@ -368,6 +392,20 @@ function km(el, on) {
   kmRaf = requestAnimationFrame(tick);
 }
 
+/* ---------- 제일 큰 사건 숫자 ---------- */
+function count(el, on) {
+  if (on && el._cnt) return; el._cnt = on;
+  $$('.cnt', el).forEach((n, i) => {
+    cancelAnimationFrame(n._raf); const to = +n.dataset.to;
+    const put = v => { n.textContent = (v < 0 ? '−' : '') + Math.abs(v).toLocaleString('en-US'); };
+    if (!on) { put(0); return; }
+    const t0 = performance.now() + 450 + i * 260, T = Math.abs(to) > 999 ? 2600 : 1500;
+    const tick = () => { const k = Math.min(1, Math.max(0, (performance.now() - t0) / T)); put(Math.round(to * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) n._raf = requestAnimationFrame(tick); };
+    n._raf = requestAnimationFrame(tick);
+  });
+}
+
 /* ---------- 단계 ---------- */
 const steps = el => +(el.dataset.steps || 0);
 function vis(el, slide, st) { // 이 요소가 지금 단계에서 보여야 하나
@@ -387,10 +425,12 @@ function apply(slide, st) {
   if (t === 'ld') { slide.classList.toggle('s1', live && st >= 1); slide.classList.toggle('s2', live && st >= 2); km(slide, live && st >= 1); }
   if (t === 'music') {
     $$('.mu-s', slide).forEach(e => e.classList.toggle('on', live && +e.dataset.i === st));
-    $('.mu-intro', slide).classList.toggle('gone', st >= 1); $('.mu-all', slide).classList.toggle('on', live && st >= 6);
-    song(live ? (st >= 6 ? 4 : st - 1) : -1);
+    const L = SONGS.length;
+    $('.mu-intro', slide).classList.toggle('gone', st >= 1); $('.mu-all', slide).classList.toggle('on', live && st >= L + 1);
+    song(live ? (st >= L + 1 ? L - 1 : st - 1) : -1);
   }
   if (t === 'goals') { slide.classList.toggle('mem', live && st >= 5); }
+  if (t === 'event') count(slide, live && st >= 2);
   if (t === 'man') { slide.classList.toggle('flash', live && st >= 5); }
   if (t === 'where') { $('.wh', slide).classList.toggle('zm', live && st >= 1); }
   if (t === 'letter') { $$('.lw .sn', slide).forEach(e => e.classList.toggle('now', live && +e.dataset.at === st)); }

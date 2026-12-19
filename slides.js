@@ -1,5 +1,5 @@
 /* 발표 순서. 숫자 = 사진 번호(소스/media.json 순서, 날짜순)
-   type: cover·index·wall·mid·chap·acc·hero·full·split·fit2·center·collage·steps·sad·ld·music·goals·man·picks·letter·end·amen
+   type: cover·index·wall·mid·chap·acc·hero·full·split·fit2·center·collage·trio·steps·sad·ld·event·music·goals·man·picks·letter·end·amen
    chap: ps = 장 표지에 흩어 놓는 사진, k = 클릭하면 화면 가득 커지는 사진(ps 안 순서)
    collage: 같은 날 사진을 자르지 않고 한 장에(seq: true 면 클릭마다 한 장씩)
    sound: true = 소리 나는 영상
@@ -120,15 +120,19 @@ window.SLIDES = [
   { type: 'full', n: 241 },
   { type: 'fit2', ns: [242, 243] },
   { type: 'full', n: 244 },
+  { type: 'trio', ns: [250, 251, 252] },   /* 12-11 311 친구들(점심 → 전시) */
   { type: 'split', ns: [221, 245] },
   { type: 'center', n: 186 },
+
+  /* ---------- 01 리마인드: 제일 큰 사건 ---------- */
+  { type: 'event', t: '제일 큰 사건..', big: '졸업전시ㅜ', stats: [['밤샘', 29, '회'], ['커피', 312379, '잔'], ['수명', -12, '년']] },
+  { type: 'amen' },
 
   /* ---------- 02 ~ 06 ---------- */
   { type: 'music' },
   { type: 'goals' },
   { type: 'man' },
-  { type: 'picks', n: 65 },
+  { type: 'picks', n: 65, xs: [['media/x/pick_sit.webp', 1920, 1440], ['media/x/pick_temu.webp', 1206, 2622]] },
   { type: 'letter', n: 239 },
   { type: 'end' },
-  { type: 'amen' },
 ];
